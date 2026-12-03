@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QUIZ AUCTION</title><link rel="stylesheet" href="/style.css"></head>
+<body><div class="top"><div class="brand">QUIZ<span>AUCTION</span></div><div class="tag">Bilim • Strategiya • Auksion</div></div>
+<main id="app">
+<section id="home" class="panel"><h1>QUIZ AUCTION</h1><p class="muted">Bilimingni sinab ko‘r. Auksionda g‘olib bo‘l. Ball to‘pla.</p>
+<div class="grid two"><button class="primary" id="hostBtn">O‘yin yaratish</button><button class="secondary" id="joinBtn">O‘yinga qo‘shilish</button></div></section>
+<section id="hostSetup" class="panel hidden"><h2>Administrator paneli</h2><p>Testni .txt fayl sifatida yuklang yoki matnni joylang.</p>
+<input type="file" id="file" accept=".txt,text/plain"><textarea id="quizText" rows="12" placeholder="1. Zahm kasalligining qo‘zg‘atuvchisi qaysi?&#10;A) Treponema pallidum&#10;B) Neisseria gonorrhoeae&#10;C) ...&#10;D) ...&#10;Answers: 1-A"></textarea>
+<p class="hint">Har savolda 4 ta variant va Answers: 1-A ko‘rinishida javob bo‘lsin. Savollar orasida bo‘sh qator qoldiring.</p><button class="primary" id="createBtn">Testni yuklash va xona yaratish</button><div id="parseInfo" class="muted"></div></section>
+<section id="joinPanel" class="panel hidden"><h2>O‘yinga qo‘shilish</h2><input id="roomInput" placeholder="XONA KODI" maxlength="8"><input id="nickInput" placeholder="Nickname" maxlength="20"><button class="primary" id="enterBtn">Kirish</button><div id="joinError" class="error"></div></section>
+<section id="game" class="hidden">
+<div class="roombar"><div>XONA <b id="roomCode"></b></div><div id="roleLabel"></div></div>
+<div class="layout"><div class="maincol">
+<div class="panel center" id="gameStatus"></div><div class="panel" id="questionBox"><div class="muted" id="qCount"></div><h2 id="qText">Ishtirokchilar kutilmoqda</h2><div id="options" class="options"></div></div>
+<div class="panel" id="actionBox"></div></div>
+<aside class="panel"><h3>Ishtirokchilar</h3><div id="players"></div><hr><h3>Reyting</h3><div id="ranking"></div></aside></div>
+</section></main><div id="toast"></div><script src="/socket.io/socket.io.js"></script><script src="/app.js"></script></body></html>
